@@ -159,3 +159,120 @@ print("\nPalabras en al menos dos libros")
 for palabra, cantidad in contador.items():
     if cantidad >= 2:
         print(palabra)
+        
+class Nodo:
+
+    def __init__(self, anio):
+
+        self.anio = anio
+        self.libros_ids = []
+        self.izq = None
+        self.der = None
+
+
+class ArbolAnios:
+
+    def __init__(self):
+        self.raiz = None
+
+    def insertar(self, anio, libro_id):
+
+        self.raiz = self._insertar(self.raiz, anio, libro_id)
+
+    def _insertar(self, nodo, anio, libro_id):
+
+        if nodo is None:
+
+            nuevo = Nodo(anio)
+            nuevo.libros_ids.append(libro_id)
+            return nuevo
+
+        if anio < nodo.anio:
+
+            nodo.izq = self._insertar(nodo.izq, anio, libro_id)
+
+        elif anio > nodo.anio:
+
+            nodo.der = self._insertar(nodo.der, anio, libro_id)
+
+        else:
+
+            nodo.libros_ids.append(libro_id)
+
+        return nodo
+
+    def buscar(self, anio):
+
+        nodo = self.raiz
+
+        while nodo:
+
+            if anio == nodo.anio:
+                return nodo.libros_ids
+
+            elif anio < nodo.anio:
+                nodo = nodo.izq
+
+            else:
+                nodo = nodo.der
+
+        return []
+
+    def en_orden(self):
+
+        lista = []
+
+        self._en_orden(self.raiz, lista)
+
+        return lista
+
+    def _en_orden(self, nodo, lista):
+
+        if nodo:
+
+            self._en_orden(nodo.izq, lista)
+
+            lista.append((nodo.anio, nodo.libros_ids))
+
+            self._en_orden(nodo.der, lista)
+
+    def rango(self, inicio, fin):
+
+        resultado = []
+
+        self._rango(self.raiz, inicio, fin, resultado)
+
+        return resultado
+
+    def _rango(self, nodo, inicio, fin, resultado):
+
+        if nodo is None:
+            return
+
+        if inicio < nodo.anio:
+            self._rango(nodo.izq, inicio, fin, resultado)
+
+        if inicio <= nodo.anio <= fin:
+            resultado.append((nodo.anio, nodo.libros_ids))
+
+        if fin > nodo.anio:
+            self._rango(nodo.der, inicio, fin, resultado)
+
+
+# ===========================
+# Crear árbol
+# ===========================
+
+arbol = ArbolAnios()
+
+for id_libro, libro in biblioteca.items():
+    arbol.insertar(libro["anio"], id_libro)
+
+print("\nBuscar año 2017")
+print(arbol.buscar(2017))
+
+print("\nCatálogo ordenado")
+print(arbol.en_orden())
+
+print("\nLibros entre 1950 y 2020")
+print(arbol.rango(1950, 2020))
