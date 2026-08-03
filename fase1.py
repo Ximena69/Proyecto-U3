@@ -276,3 +276,28 @@ print(arbol.en_orden())
 
 print("\nLibros entre 1950 y 2020")
 print(arbol.rango(1950, 2020))
+
+
+def recomendador(biblioteca, arbol, id_libro):
+
+    libro = biblioteca[id_libro]
+
+    palabras = set(libro["palabras_clave"])
+
+    print("\nRecomendaciones para:", libro["titulo"])
+
+    for otro_id, otro in biblioteca.items():
+
+        if otro_id == id_libro:
+            continue
+
+        otras = set(otro["palabras_clave"])
+
+        similitud = len(palabras & otras) / len(palabras | otras)
+
+        if similitud > 0:
+
+            print(otro["titulo"], "-> Similitud:", round(similitud, 2))
+
+
+recomendador(biblioteca, arbol, "B002")
