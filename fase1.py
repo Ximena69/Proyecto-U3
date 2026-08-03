@@ -84,3 +84,78 @@ contador = Counter(autores)
 
 print("\nAutor con más libros:")
 print(contador.most_common(1))
+
+
+# Conjuntos
+
+
+libro_A = {"python", "codigo", "diccionario", "conjunto", "arbol", "datos"}
+
+libro_B = {"python", "java", "arbol", "estructura", "datos", "algoritmo"}
+
+libro_C = {"magia", "familia", "realismo", "tiempo", "soledad"}
+
+
+# Intersección
+
+
+comunes = libro_A & libro_B
+
+print("\nPalabras en común")
+print(comunes)
+
+
+# Similitud Jaccard
+
+
+similitud = len(libro_A & libro_B) / len(libro_A | libro_B)
+
+print("\nSimilitud:")
+print(similitud)
+
+
+# Diferencia
+
+
+print("\nSolo en A")
+print(libro_A - libro_B)
+
+
+# Detectar plagio
+
+
+def detectar_plagio(set1, set2, umbral=0.5):
+
+    similitud = len(set1 & set2) / len(set1 | set2)
+
+    return similitud > umbral
+
+print("\n¿Hay plagio?")
+print(detectar_plagio(libro_A, libro_B))
+
+
+# Todas las palabras clave
+
+
+todas = set()
+
+for libro in biblioteca.values():
+    todas.update(libro["palabras_clave"])
+
+print("\nTodas las palabras clave")
+print(todas)
+
+
+# Palabras repetidas
+
+
+contador = Counter()
+
+for libro in biblioteca.values():
+    contador.update(libro["palabras_clave"])
+
+print("\nPalabras en al menos dos libros")
+
+for palabra, cantidad in contador.items():
+    if cantidad >= 2:
+        print(palabra)
